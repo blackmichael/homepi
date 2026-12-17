@@ -12,7 +12,7 @@ services:
       - proxy_external
 
   traefik:
-    image: traefik:3.7.11
+    image: traefik:3.8.1
     restart: unless-stopped
     ports:
       - "80:80"
@@ -38,15 +38,22 @@ services:
 
       # Access logs
       - "--log.level=INFO"
+      - "--log.format=json"
       - "--accesslog=true"
       - "--accesslog.format=json"
-      - "--accesslog.filepath=/var/log/traefik/access.log"
       - "--accesslog.bufferingsize=100"
 
       # Avoid recording sensitive headers
       - "--accesslog.fields.headers.defaultmode=drop"
       - "--accesslog.fields.headers.names.User-Agent=keep"
       - "--accesslog.fields.headers.names.Content-Type=keep"
+      - "--accesslog.fields.headers.names.Cf-Connecting-Ip=keep"
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
     volumes:
       - /etc/localtime:/etc/localtime:ro # Sync time
       - /var/run/docker.sock:/var/run/docker.sock:ro
