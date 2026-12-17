@@ -112,11 +112,8 @@ The Paseo + OMP service is the current remote agent harness. See [`harness/READM
 sudo ops -- ./homepi.sh --start --app harness --build --no-cache
 ```
 
-## Legacy OpenCode
-The `opencode/` service is retained as the predecessor to `harness/`.
-
-### Agent Skills
-Manage agent skills via `scripts/agent-skills`, which runs `npx skills` commands in the opencode container for you.
+## Agent Skills
+Manage agent skills via `scripts/agent-skills`, which runs `npx skills` inside the Paseo + OMP harness as the `paseo` user. User-scoped installs persist in the mounted `/home/paseo` volume.
 
 Set up a symlink for easy access.
 ```bash

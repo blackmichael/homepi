@@ -19,15 +19,16 @@ RUN apt-get update \
 ENV NPM_CONFIG_CACHE=/tmp/npm-cache
 
 # Paseo's base image includes Node/npm. OMP's CLI has a Bun shebang and
-# requires Bun at runtime, so install the current npm and both global binaries.
-# New npm releases block dependency install scripts by default; these packages
-# need their scripts to fetch Bun and ONNX runtime binaries.
+# requires Bun at runtime, so install the current npm, Bun, OMP, and the
+# pinned Skills CLI globally. New npm releases block dependency install
+# scripts by default; Bun and ONNX Runtime need them to fetch runtime binaries.
 RUN npm install -g npm@latest \
-    && npm install -g --allow-scripts=bun,onnxruntime-node,protobufjs bun @oh-my-pi/pi-coding-agent \
-    && node --version \
-    && npm --version \
-    && bun --version \
-    && omp --version
+     && npm install -g --allow-scripts=bun,onnxruntime-node,protobufjs bun @oh-my-pi/pi-coding-agent skills@1.9.1 \
+     && node --version \
+     && npm --version \
+     && bun --version \
+     && omp --version \
+     && skills --version
 
 # Agents run unprivileged, and do not need a runtime package manager. Remove
 # apt frontends after build-time package installation to prevent repeated

@@ -38,6 +38,21 @@ tailscale serve status
 
 Use the MagicDNS hostname and port `443` as a TCP endpoint in Paseo clients; this is not an HTTPS URL. Disable the serve rule with `tailscale serve off`.
 
+
+## Agent skills
+
+Manage skills for the OMP provider from the repository root with `scripts/agent-skills`. The harness image includes the Skills CLI, pinned to `1.9.1`; rebuild the image to change that CLI version. Installed skills are stored in the persistent `/home/paseo` volume and survive image rebuilds.
+
+```bash
+# Install for the OMP user's account:
+scripts/agent-skills add -g <owner/repo>
+
+# List globally installed skills:
+scripts/agent-skills list -g
+```
+
+OMP discovers skills from its native and compatible skill directories. Check `/extensions` in OMP to confirm a skill was discovered, then use `/reload-plugins` or start a new session to load changes. Review third-party skill instructions and referenced files before enabling them.
+
 ## OMP setup and maintenance
 
 The image installs Bun (required by OMP's CLI) and the `omp` package. It explicitly allows the install scripts for Bun, ONNX Runtime, and protobufjs because npm blocks them by default and Bun/ONNX Runtime need them to fetch their runtime binaries. Paseo's config at `/mnt/data/dev/paseo/home/.paseo/config.json` enables the OMP provider bridge. Log in to each model provider from inside the container as `paseo`, so credentials are saved in the persistent home:

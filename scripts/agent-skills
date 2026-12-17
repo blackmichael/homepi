@@ -1,6 +1,6 @@
 #!/bin/sh
 
 exec docker compose \
-  -f /mnt/data/dev/homepi/opencode/docker-compose.yml \
-  exec opencode \
-  npx skills@latest "$@"
+  -f /mnt/data/dev/homepi/harness/docker-compose.yml \
+  exec --user paseo paseo \
+  skills "$@"
