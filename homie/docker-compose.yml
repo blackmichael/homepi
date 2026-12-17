@@ -1,0 +1,22 @@
+services:
+  homie:
+    image: ghcr.io/blackmichael/homie:latest
+    restart: unless-stopped
+    read_only: true
+    # Caddy's instance ID and storage maintenance locks are ephemeral.
+    tmpfs:
+      - /data:rw,noexec,nosuid,nodev,size=1m,uid=10001,gid=10001,mode=0700
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - proxy_external
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.homie.rule=Host(`homie.michaelblack.xyz`)"
+      - "traefik.http.routers.homie.entrypoints=web"
+      - "traefik.http.services.homie.loadbalancer.server.port=8080"
+
+networks:
+  proxy_external:
+    external: true
